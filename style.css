@@ -1,0 +1,229 @@
+body {
+  background: #f9f6ff;
+  font-family: 'Noto Sans KR', sans-serif;
+  text-align: center;
+  margin: 0;
+  padding: 0 32px;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  overflow-x: hidden;
+  box-sizing: border-box;
+}
+
+.game-desc {
+  font-size: 1em;
+  font-weight: 500;
+  color: #444;
+  margin: 0 auto;
+  padding: 14px 8px 10px;
+  max-width: 1000px;
+  line-height: 1.5;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.game-container {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 0 20px;
+  width: 100%;
+  max-width: 1000px;
+  margin: 0 auto;
+  box-sizing: border-box;
+}
+
+#gameCanvas {
+  background: #fffbe7;
+  border: 8px solid #ffb6b9;
+  border-radius: 30px;
+  display: block;
+  box-shadow: 0 8px 24px #e0c3fc;
+  width: 100%;
+  max-width: 1000px;
+  max-height: calc(100vh - 72px);
+  height: auto;
+  aspect-ratio: 2 / 1;
+}
+
+.start-overlay {
+  position: fixed;
+  left: 0;
+  top: 0;
+  width: 100vw;
+  height: 100vh;
+  background: rgba(255, 255, 255, 0.92);
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.level-buttons {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+  justify-content: center;
+  padding: 0 16px;
+}
+
+.level-btn {
+  font-family: 'Noto Sans KR', sans-serif;
+  font-weight: 700;
+  font-size: 1.8em;
+  color: #fff;
+  border: none;
+  border-radius: 24px;
+  padding: 18px 48px;
+  box-shadow: 0 4px 16px #e0c3fc;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.15s;
+}
+
+.level-btn:hover {
+  transform: translateY(-2px);
+}
+
+.level-btn-1 {
+  background: #81c784;
+}
+.level-btn-1:hover {
+  background: #66bb6a;
+}
+
+.level-btn-2 {
+  background: #ffb74d;
+}
+.level-btn-2:hover {
+  background: #ffa726;
+}
+
+.level-btn-3 {
+  background: #ffb6b9;
+}
+.level-btn-3:hover {
+  background: #ff7f50;
+}
+
+.modal {
+  display: none;
+  position: fixed;
+  z-index: 200;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(255, 182, 185, 0.3);
+  backdrop-filter: blur(5px);
+}
+
+.modal-content {
+  background: linear-gradient(135deg, #fff5f5 0%, #fff 50%, #f0f8ff 100%);
+  margin: 10% auto;
+  padding: 40px;
+  border-radius: 30px;
+  width: 400px;
+  text-align: center;
+  box-shadow: 0 20px 60px rgba(255, 127, 80, 0.3);
+  border: 4px solid #ffb6b9;
+  position: relative;
+  animation: modalAppear 0.5s ease-out;
+}
+
+@keyframes modalAppear {
+  from {
+    opacity: 0;
+    transform: scale(0.8) translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.modal-content::before {
+  content: '🎉';
+  font-size: 3em;
+  display: block;
+  margin-bottom: 20px;
+  animation: bounce 2s infinite;
+}
+
+@keyframes bounce {
+  0%, 20%, 50%, 80%, 100% {
+    transform: translateY(0);
+  }
+  40% {
+    transform: translateY(-10px);
+  }
+  60% {
+    transform: translateY(-5px);
+  }
+}
+
+.modal-content h2 {
+  color: #ff7f50;
+  margin-bottom: 20px;
+  font-size: 2.2em;
+  font-weight: bold;
+  text-shadow: 2px 2px 4px rgba(255, 127, 80, 0.2);
+  letter-spacing: 1px;
+}
+
+.modal-content p {
+  color: #555;
+  margin-bottom: 30px;
+  font-size: 1.4em;
+  line-height: 1.6;
+  font-weight: 500;
+}
+
+.modal-btn {
+  font-family: 'Noto Sans KR', sans-serif;
+  font-size: 1.3em;
+  font-weight: bold;
+  background: linear-gradient(135deg, #ffb6b9 0%, #ff7f50 100%);
+  color: #fff;
+  border: none;
+  border-radius: 25px;
+  padding: 15px 40px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 8px 20px rgba(255, 127, 80, 0.3);
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.2);
+}
+
+.modal-btn:hover {
+  background: linear-gradient(135deg, #ff7f50 0%, #ff6347 100%);
+  transform: translateY(-2px);
+  box-shadow: 0 12px 25px rgba(255, 127, 80, 0.4);
+}
+
+.modal-btn:active {
+  transform: translateY(0);
+  box-shadow: 0 5px 15px rgba(255, 127, 80, 0.3);
+}
+
+@media (max-width: 768px) {
+  body {
+    padding: 0 16px;
+  }
+
+  .game-desc {
+    font-size: 0.9em;
+    white-space: normal;
+  }
+
+  .level-btn {
+    font-size: 1.4em;
+    padding: 14px 32px;
+  }
+
+  #gameCanvas {
+    max-height: calc(100vh - 96px);
+  }
+}
